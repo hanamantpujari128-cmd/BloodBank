@@ -1,0 +1,31 @@
+{
+  "donors": [
+    {
+      "id": 1,
+      "name": "Ravi Kumar",
+      "bloodGroup": "O+",
+      "phone": "",
+      "lastDonation": ""
+    },
+    {
+      "id": 2,
+      "name": "Meena Patel",
+      "bloodGroup": "A+",
+      "phone": "",
+      "lastDonation": ""
+    }
+  ],
+  "donations": [],
+  "requests": [],
+  "inventory": {
+    "A+": 500,
+    "A-": 0,
+    "B+": 300,
+    "B-": 0,
+    "O+": 200,
+    "O-": 50,
+    "AB+": 100,
+    "AB-": 0
+  }
+}
+

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blood Bank Management - Full Stack</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>BloodBank</h1>
+        <p class="tag">Management System</p>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="donors">Donors</button>
+        <button class="nav-btn" data-view="donations">Record Donation</button>
+        <button class="nav-btn" data-view="inventory">Inventory</button>
+        <button class="nav-btn" data-view="requests">Requests</button>
+      </nav>
+
+      <footer class="sidebar-foot">
+        <small>Logged in as <strong>Admin</strong></small>
+      </footer>
+    </aside>
+
+    <main class="main">
+      <section id="dashboard" class="view active-view">
+        <header class="view-head">
+          <div>
+            <h2>Dashboard</h2>
+            <p class="muted">Overview of donors, inventory, requests, and donations</p>
+          </div>
+          <button id="refresh-dashboard" class="btn">Refresh</button>
+        </header>
+
+        <div class="cards">
+          <div class="card">
+            <h3 id="total-donors">0</h3>
+            <p>Donors registered</p>
+          </div>
+          <div class="card">
+            <h3 id="total-donations">0</h3>
+            <p>Donations recorded</p>
+          </div>
+          <div class="card">
+            <h3 id="total-requests">0</h3>
+            <p>Requests</p>
+          </div>
+        </div>
+
+        <section class="recent">
+          <h4>Inventory snapshot</h4>
+          <div class="table-wrap">
+            <table class="table" id="inventory-table-dashboard">
+              <thead>
+                <tr>
+                  <th>Blood Group</th>
+                  <th>Qty (ml)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="donors" class="view">
+        <header class="view-head">
+          <div>
+            <h2>Donors</h2>
+            <p class="muted">Add, view and manage donors.</p>
+          </div>
+          <div class="actions">
+            <button id="show-add-donor" class="btn">+ Add Donor</button>
+          </div>
+        </header>
+
+        <div class="table-wrap">
+          <table class="table" id="donor-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Blood Group</th>
+                <th>Phone</th>
+                <th>Last Donation</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="donations" class="view">
+        <header class="view-head">
+          <div>
+            <h2>Record Donation</h2>
+            <p class="muted">Record blood donation and update inventory</p>
+          </div>
+        </header>
+
+        <form id="donation-form" class="form-grid">
+          <div class="form-row">
+            <label for="donation-donor">Donor</label>
+            <select id="donation-donor"></select>
+          </div>
+
+          <div class="form-row">
+            <label for="donation-date">Date</label>
+            <input type="date" id="donation-date" required />
+          </div>
+
+          <div class="form-row">
+            <label for="donation-blood">Blood Group</label>
+            <select id="donation-blood" required>
+              <option value="">Select group</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option>
+              <option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="donation-qty">Quantity (ml)</label>
+            <input type="number" id="donation-qty" min="50" max="1000" step="10" value="450" required />
+            <small class="muted">Typical whole blood is around 450 ml</small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Record Donation</button>
+            <button type="button" id="reset-donation" class="btn">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="inventory" class="view">
+        <header class="view-head">
+          <div>
+            <h2>Inventory</h2>
+            <p class="muted">Current inventory by blood group</p>
+          </div>
+        </header>
+
+        <div class="table-wrap">
+          <table class="table" id="inventory-table">
+            <thead>
+              <tr>
+                <th>Blood Group</th>
+                <th>Quantity (ml)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="requests" class="view">
+        <header class="view-head">
+          <div>
+            <h2>Requests</h2>
+            <p class="muted">Create and manage blood requests</p>
+          </div>
+        </header>
+
+        <form id="request-form" class="form-grid">
+          <div class="form-row">
+            <label for="request-hospital">Hospital / Requester</label>
+            <input type="text" id="request-hospital" required />
+          </div>
+
+          <div class="form-row">
+            <label for="request-patient">Patient Name</label>
+            <input type="text" id="request-patient" required />
+          </div>
+
+          <div class="form-row">
+            <label for="request-blood">Blood Group Needed</label>
+            <select id="request-blood" required>
+              <option value="">Select group</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option>
+              <option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="request-qty">Quantity (ml)</label>
+            <input type="number" id="request-qty" min="50" step="10" value="300" required />
+          </div>
+
+          <div class="form-actions">
+            <button class="btn primary">Create Request</button>
+          </div>
+        </form>
+
+        <h4 style="margin-top:1.25rem">Requests</h4>
+        <div class="table-wrap">
+          <table class="table" id="requests-table">
+            <thead>
+              <tr>
+                <th>Hospital</th>
+                <th>Patient</th>
+                <th>Group</th>
+                <th>Qty</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel">
+      <header class="modal-head">
+        <h3>Add New Donor</h3>
+        <button id="close-modal" class="icon-btn" aria-label="Close">&times;</button>
+      </header>
+
+      <form id="donor-form" class="form-grid">
+        <div class="form-row">
+          <label for="donor-name">Full name</label>
+          <input type="text" id="donor-name" required />
+        </div>
+
+        <div class="form-row">
+          <label for="donor-blood">Blood group</label>
+          <select id="donor-blood" required>
+            <option value="">Choose</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="donor-phone">Phone</label>
+          <input id="donor-phone" type="tel" />
+        </div>
+
+        <div class="form-row">
+          <label for="donor-last">Last donation date</label>
+          <input id="donor-last" type="date" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Save Donor</button>
+          <button type="button" id="cancel-donor" class="btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

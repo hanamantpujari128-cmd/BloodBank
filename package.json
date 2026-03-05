@@ -1,0 +1,17 @@
+{
+  "name": "bloodbank-management-system",
+  "version": "1.0.0",
+  "description": "Full stack blood bank management system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "blood-bank",
+    "management",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "MIT"
+}
